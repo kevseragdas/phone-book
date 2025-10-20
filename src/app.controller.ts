@@ -1,11 +1,11 @@
-import { Controller, Get, Post, Body, Delete, Param } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Delete, Param, Patch } from '@nestjs/common';
 import { AppService, Person} from './app.service';
 import { CreatePersonDto } from './dto/create-person.dto';
 import { ApiTags, ApiResponse, ApiBody, ApiParam } from '@nestjs/swagger';
 
 
 @ApiTags('phonebook')
-@Controller()
+@Controller("persons")
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
@@ -29,7 +29,7 @@ export class AppController {
   @Delete('deletePerson/:id')
 @ApiParam({ name: 'id', type: Number, description: 'Person ID to delete' })
 @ApiResponse({ status: 200, description: 'Person deleted', })
-@ApiResponse({ status: 404, description: 'Açıklama yazıyo' , example:{
+@ApiResponse({ status: 404, description: 'Person not found' , example:{
    status: false,
    error: {
     httpCode: 404,
@@ -41,5 +41,14 @@ deletePerson(@Param('id') id: number) {
   if (!result) return { message: 'Person not found' };
   return { message: 'Person deleted' };
 }
-  
+
+  @Put(':id') 
+  updatedPerson(@Param('id') id: number, @Body() updatedPerson: any){
+    return this.appService.putPerson(id, updatedPerson);
+  }
+
+  @Patch(':id') 
+  patchPerson(@Param('id') id: number, @Body() updateParts: any){
+    return this.appService.patchPerson(id, updateParts);
+  }
 }
