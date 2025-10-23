@@ -1,11 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
+import { AppModule } from '../src/app.module';
 
-describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
+describe('PersonController (e2e)', () => {
+  let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -16,10 +15,24 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('/persons (GET)', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/persons')
       .expect(200)
-      .expect('Hello World!');
+      .expect([]); // Başlangıçta boş liste dönecek
+  });
+
+  it('/persons (POST)', async () => {
+    const newPerson = { name: 'Ahmet', number: '12345' };
+    const response = await request(app.getHttpServer())
+      .post('/persons')
+      .send(newPerson)
+      .expect(201);
+
+    expect(response.body).toEqual({
+      Id: 1,
+      Name: 'Ahmet',
+      Number: '12345',
+    });
   });
 });
