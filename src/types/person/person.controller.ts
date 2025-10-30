@@ -11,8 +11,8 @@ export class PersonController {
 
   @Get('')
   @ApiResponse({ status: 200, description: 'Gives list.', type: [Person] })
-  viewList(): Person[] {
-    return this.appService.viewList();
+  public async viewList(): Promise<Person[]> {
+    return await this.appService.viewList();
   }
 
   @Post('')
@@ -27,12 +27,12 @@ export class PersonController {
       number: '4535',
     },
   })
-  addNewPerson(@Body() data: CreatePersonDto) {
-    return this.appService.addNewPerson(data);
+  public async addNewPerson(@Body() data: CreatePersonDto) {
+    return  this.appService.addNewPerson(data);
   }
 
-  @Delete('/:person-id')
-  @ApiParam({ name: 'person-id', type: Number, description: 'Person ID to delete' })
+  @Delete(':personId')
+  @ApiParam({ name: 'personId', type: Number, description: 'Person ID to delete' })
   @ApiResponse({ status: 200, description: 'Person deleted' })
   @ApiResponse({
     status: 404,
@@ -45,19 +45,20 @@ export class PersonController {
       },
     },
   })
-  deletePerson(@Param('person-id') id: number) {
-    const result = this.appService.deletePerson(Number(id));
-    if (!result) return { message: 'Person not found' };
-    return { message: 'Person deleted' };
+  async deletePerson(@Param('personId') id: number) {
+    await this.appService.deletePerson(id);
+    return {message: 'Person deleted'};
   }
 
-  @Put(':person-id')
-  updatedPerson(@Param('person-id') id: number, @Body() updatedPerson: any) {
-    return this.appService.putPerson(id, updatedPerson);
+  @Put(':personId')
+  @ApiParam({ name: 'personId', type: Number, description: 'Person ID to Update'})
+  async updatedPerson(@Param('personId') id: number, @Body() updatedPerson: any): Promise<Person> {
+    return await this.appService.putPerson(id, updatedPerson);
   }
 
-  @Patch(':person-id')
-  patchPerson(@Param('person-id') id: number, @Body() updateParts: any) {
+  @Patch(':personId')
+  @ApiParam({ name: 'personId', type: Number, description: 'Person ID to update partially'})
+  patchPerson(@Param('personId') id: number, @Body() updateParts: any): Promise<Person>{
     return this.appService.patchPerson(id, updateParts);
   }
 }

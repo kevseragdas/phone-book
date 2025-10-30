@@ -4,7 +4,7 @@ import { IsString, IsNotEmpty } from 'class-validator';
 export class CreatePersonDto {
   @ApiProperty({
     description: 'Name of the person',
-    example: 'Kevser Ağdaş',
+    example: 'Kevser Ağdaş',required:true
   })
   @IsString()
   @IsNotEmpty()
