@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Person } from './entities/person.entity';
-import { CreatePersonDto } from './dto/create-person.dto';
+import { CreatePersonDto } from './dto/create.person.dto';
 
 @Injectable()
 export class PersonService {
@@ -47,6 +47,12 @@ export class PersonService {
     if(updateParts.name) person.name = updateParts.name;
     if(updateParts.number) person.number = updateParts.number;
 
-    return this.personRepo.save(person);
+    return this.personRepo.save(person)
+  }
+  async findOne(id: number): Promise<Person>{
+    const person = await this.personRepo.findOneBy({ id });
+    if(!person) {throw new NotFoundException('Person nto found');}
+
+    return person;
   }
 }

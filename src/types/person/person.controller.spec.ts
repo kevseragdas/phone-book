@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { PersonController } from './person.controller';
 import { PersonService } from './person.service';
-import { CreatePersonDto } from './dto/create-person.dto';
+import { CreatePersonDto } from './dto/create.person.dto';
 
 describe('PersonController', () => {
   let personController: PersonController;
