@@ -1,10 +1,18 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { PersonModule } from './types/person/person.module';
+import { AddressModule } from './types/address/address.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'sqlite',
+      database: 'database.sqlite', 
+      entities: [__dirname + '/**/*.entity{.ts,.js}'], 
+      synchronize: true, 
+    }),
+    PersonModule,
+    AddressModule,
+  ],
 })
 export class AppModule {}
